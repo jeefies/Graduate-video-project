@@ -1,0 +1,49 @@
+# 毕业季照片墙视频生成配置
+
+# 输入输出
+input_dir: "./photos"                 # 照片文件夹（把所有 4:3 或 16:9 横图放这里）
+output: "./output/graduation_video.mp4"
+audio: "./傲娇的少年.m4a"             # 背景音乐，留空则不添加
+
+# 视频参数
+width: 1920
+height: 1080
+fps: 30
+
+# 时长
+opening_duration: 4.0                 # 开头时长（秒）
+segment_duration: 3.5                 # 每段（3 张图）时长（秒）
+transition_duration: 0.5              # 段与段之间的转场时长（秒）
+
+# 背景层
+bg_photo_count: 4                     # 每段背景虚化的照片数量
+bg_blur: 15                           # 背景虚化程度
+bg_opacity: 0.35                      # 背景透明度（0~1）
+
+# 模板选择
+# "random" = 每段随机选一个；也可以指定：center_focus / film_strip / polaroid_scatter / two_plus_one
+template: "random"
+
+# 字体（支持中文的路径）
+font: "C:/Windows/Fonts/NotoSansSC-VF.ttf"
+
+# 开头文字
+title_text: "最好的我们"
+subtitle_text: "致我们一起走过的青春岁月"
+
+# 开幕动效专用配置（opening_main.py，v2 透视旋转翻页）
+opening_main_output: "./opening_main.mp4"
+main_image: "./main.png"
+opening_main_photo_dir: "./src"      # 翻页照片来源，仅使用此目录下的图片
+opening_audio: "./pre.mp4"           # 音频对齐来源（取此文件音轨）
+opening_main_duration: 10.0          # 总时长（= flip + zoom + exit）
+
+# 三段节奏（秒）
+flip_phase: 5.0                      # 翻页阶段：透视旋转翻页
+zoom_phase: 3.5                      # 主图加速放大
+exit_phase: 1.5                      # 分块模糊淡出
+
+flip_count: 25                        # 翻页张数（最后一张为 main.png）
+zoom_scale: 1.18                     # 放大终止倍数
+opening_bg_color: [255, 255, 255]    # 结尾纯色背景（白）
+seed: 42
